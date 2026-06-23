@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page login-gallery{% endblock %}
+{% block content %}
+<section class="login-shell">
+  <div class="login-card exhibit-card">
+    <span class="exhibit-no">Admin</span>
+    <p class="eyebrow">Admin Console</p>
+    <h1>管理后台登录</h1>
+    <p>登录后可维护知识库、查看问答日志和用户反馈。</p>
+    {% if error %}
+    <div class="login-error">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/admin/login" class="login-form">
+      <label>
+        <span>账号</span>
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>
+        <span>密码</span>
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button type="submit">登录</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

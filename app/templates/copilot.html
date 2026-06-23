@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page copilot-gallery{% endblock %}
+{% block content %}
+<section class="page-head page-art-hero">
+  <div>
+    <p class="eyebrow">Gallery 04 / Campus Transaction Copilot</p>
+    <h1>AI 校园事务 Copilot</h1>
+    <p>输入一个目标，系统自动生成流程、材料、模板、联系人、风险提醒，并同步到待办清单。</p>
+  </div>
+  <div class="hero-plate">
+    <span>Copilot</span>
+    <strong>5</strong>
+    <small>Plan / Materials / Template / Risk / Task</small>
+  </div>
+</section>
+
+<section class="copilot-layout">
+  <form id="copilot-form" class="panel exhibit-card copilot-command">
+    <span class="exhibit-no">Command</span>
+    <h2>输入事务目标</h2>
+    <input name="intent" placeholder="例如：我要申请奖学金 / 我想退课 / 宿舍门锁坏了" required>
+    <textarea name="detail" placeholder="补充情况：时间、地点、课程、材料、个人限制等"></textarea>
+    <label class="check"><input name="create_task" type="checkbox" checked> 自动加入我的待办</label>
+    <button type="submit">生成 Copilot 方案</button>
+  </form>
+
+  <aside class="panel exhibit-card risk-lab">
+    <span class="exhibit-no">Risk Lab</span>
+    <h2>风险识别沙盒</h2>
+    <textarea id="risk-text" placeholder="输入任意校园问题，检测风险等级"></textarea>
+    <button id="risk-check" type="button">检测风险</button>
+    <div id="risk-result" class="risk-panel risk-normal">
+      <span>风险识别</span>
+      <strong>普通咨询</strong>
+      <p>等待检测。</p>
+    </div>
+  </aside>
+</section>
+
+<section id="copilot-result" class="copilot-result-grid">
+  <article class="panel exhibit-card">
+    <span class="exhibit-no">Plan</span>
+    <h2>办事流程</h2>
+    <div class="empty">生成后展示。</div>
+  </article>
+</section>
+<script src="/static/js/copilot.js?v=20260623-copilot1"></script>
+{% endblock %}

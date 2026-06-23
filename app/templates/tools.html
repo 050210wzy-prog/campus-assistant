@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page tools-gallery{% endblock %}
+{% block content %}
+<section class="page-head page-art-hero">
+  <div>
+    <p class="eyebrow">Gallery 06 / Utility Atelier</p>
+    <h1>校园常用工具</h1>
+    <p>把常见计算和材料整理从问答中拆出来，方便演示智能体工具调用。</p>
+  </div>
+  <div class="hero-plate">
+    <span>Toolbox</span>
+    <strong>5</strong>
+    <small>GPA / Week / Scholarship / Leave / Repair</small>
+  </div>
+</section>
+
+<section class="tool-grid exhibit-grid">
+  <form class="tool-card exhibit-card" data-tool="gpa">
+    <span class="exhibit-no">01</span>
+    <h2>绩点计算</h2>
+    <input name="scores" placeholder="例如：85,90,78">
+    <button>计算</button>
+  </form>
+  <form class="tool-card exhibit-card" data-tool="week">
+    <span class="exhibit-no">02</span>
+    <h2>当前教学周</h2>
+    <input name="date" placeholder="可选日期：2026-06-22">
+    <button>查询</button>
+  </form>
+  <form class="tool-card exhibit-card" data-tool="scholarship">
+    <span class="exhibit-no">03</span>
+    <h2>奖学金资格初筛</h2>
+    <input name="gpa" placeholder="平均绩点">
+    <input name="failed" placeholder="挂科门数，默认0">
+    <label class="check"><input name="discipline" type="checkbox"> 有违纪处分</label>
+    <button>初筛</button>
+  </form>
+  <form class="tool-card exhibit-card" data-tool="leave">
+    <span class="exhibit-no">04</span>
+    <h2>请假材料清单</h2>
+    <input name="kind" placeholder="病假 / 事假">
+    <input name="days" placeholder="请假天数">
+    <button>生成</button>
+  </form>
+  <form class="tool-card exhibit-card" data-tool="repair">
+    <span class="exhibit-no">05</span>
+    <h2>宿舍报修模板</h2>
+    <input name="building" placeholder="楼栋">
+    <input name="room" placeholder="寝室号">
+    <input name="item" placeholder="损坏物品">
+    <input name="description" placeholder="故障描述">
+    <button>生成</button>
+  </form>
+</section>
+<section id="tool-result" class="result-panel">请选择一个工具。</section>
+<script src="/static/js/tools.js"></script>
+{% endblock %}

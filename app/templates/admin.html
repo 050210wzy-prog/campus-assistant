@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page admin-gallery{% endblock %}
+{% block content %}
+<section class="page-head page-art-hero">
+  <div>
+    <p class="eyebrow">Gallery 09 / Operations Room</p>
+    <h1>管理后台</h1>
+    <p>维护知识库、刷新缓存、查看最近问答日志。</p>
+  </div>
+  <div class="status-row">
+    <div class="status-card"><span>当前知识</span><strong>{{ count }} 条</strong></div>
+    <form method="post" action="/admin/logout">
+      <button class="ghost-button" type="submit">退出登录</button>
+    </form>
+  </div>
+</section>
+<section class="admin-grid">
+  <div class="panel">
+    <h2>知识库维护</h2>
+    <button id="rebuild">刷新知识库</button>
+    <form id="upload-form">
+      <input type="file" name="file" accept=".csv">
+      <button>上传 CSV</button>
+    </form>
+    <p id="admin-message"></p>
+  </div>
+  <div class="panel">
+    <h2>最近问答日志</h2>
+    <div class="log-list">
+      {% for log in logs %}
+      <article>
+        <strong>{{ log.question }}</strong>
+        <p>{{ log.answer }}</p>
+        <span>{{ log.time }}</span>
+      </article>
+      {% else %}
+      <p>暂无日志。</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="panel feedback-admin-panel">
+  <h2>用户反馈</h2>
+  <div class="log-list">
+    {% for item in feedback_logs %}
+    <article>
+      <strong>{{ "有帮助" if item.rating == "helpful" else "没帮助" }}</strong>
+      <p>{{ item.question }}</p>
+      {% if item.reason %}<p>原因：{{ item.reason }}</p>{% endif %}
+      <span>{{ item.time }}</span>
+    </article>
+    {% else %}
+    <p>暂无反馈。</p>
+    {% endfor %}
+  </div>
+</section>
+<section class="panel feedback-admin-panel">
+  <h2>未命中问题池</h2>
+  <div class="log-list">
+    {% for item in missed_questions %}
+    <article class="missed-card">
+      <strong>{{ item.question }}</strong>
+      <p>该问题未可靠命中校园知识库，已交由大模型或本地降级处理。</p>
+      <span>{{ item.time }}</span>
+      <form class="missed-knowledge-form">
+        <input name="category" placeholder="分类，例如：校园服务" required>
+        <input name="source" placeholder="来源，例如：学生手册补充">
+        <input name="keywords" placeholder="关键词，用 ; 分隔">
+        <textarea name="answer" placeholder="填写标准答案，提交后加入知识库" required></textarea>
+        <input name="question" type="hidden" value="{{ item.question }}">
+        <button type="submit">转入知识库</button>
+      </form>
+    </article>
+    {% else %}
+    <p>暂无未命中问题。</p>
+    {% endfor %}
+  </div>
+</section>
+<script src="/static/js/admin.js"></script>
+{% endblock %}

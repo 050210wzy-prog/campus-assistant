@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block body_class %}genie-body{% endblock %}
+{% block content %}
+<section class="genie-app">
+  <aside class="genie-sidebar">
+    <div class="genie-side-brand">
+      <img src="/static/images/campusgenie-logo.jpg" alt="CampusGenie logo">
+      <div>
+        <strong>CampusGenie</strong>
+        <span>校园智能助手</span>
+      </div>
+    </div>
+    <button type="button" id="new-chat" class="genie-new-chat">+ 新建会话</button>
+    <div class="genie-history">
+      <span>今天</span>
+      <button type="button" class="is-active">校园问答</button>
+      <button type="button" data-question="帮我做一份今日学习计划">学习助手</button>
+      <button type="button" data-question="生成请假申请模板">办事模板</button>
+    </div>
+    <div class="genie-side-footer">
+      <strong>关于 CampusGenie</strong>
+      <a href="/dashboard">答辩大屏</a>
+      <a href="/copilot">事务 Copilot</a>
+    </div>
+  </aside>
+
+  <section class="genie-main">
+    <header class="genie-topbar">
+      <div class="genie-brand">
+        <img src="/static/images/campusgenie-logo.jpg" alt="CampusGenie logo">
+        <div>
+          <strong>CampusGenie 校园智能助手</strong>
+          <span>安徽交通职业技术学院 · AI 问答 / 学习工作台</span>
+        </div>
+      </div>
+      <nav class="genie-tabs">
+        <a class="is-active" href="/">校园问答 A</a>
+        <a href="/student">学习助手 B</a>
+        <a href="/copilot">事务 Copilot</a>
+        <a href="/dashboard">展示大屏</a>
+      </nav>
+    </header>
+
+    <main class="genie-chat-stage">
+      <div class="genie-mode-pill">
+        <span>🔗</span>
+        <strong>A 模式：</strong>
+        <p>自然语言入口。可直接问校园规则，也可以说“帮我加个周五交Python作业的待办”。</p>
+      </div>
+
+      <section class="genie-welcome">
+        <div class="genie-welcome-copy">
+          <img src="/static/images/campusgenie-logo.jpg" alt="CampusGenie logo">
+          <div>
+            <h1>CampusGenie 校园智能助手</h1>
+            <p>围绕校园公开信息、待办、绩点和学习计划提供可追溯回答；没有公开依据的规则会明确标注待核实。</p>
+          </div>
+        </div>
+        <div class="genie-stack-label">Spark X2 · Sources · RiskGuard</div>
+      </section>
+
+      <section class="genie-suggestions">
+        <h2>试试这些校园问题</h2>
+        <div class="genie-card-grid">
+          <button data-question="学生请假怎么在今日校园提交"><span>✎</span><strong>学生请假怎么在今日校园提交</strong><em>命中公开操作手册并展示来源</em></button>
+          <button data-question="国家励志奖学金和助学金区别"><span>♨</span><strong>国家励志奖学金和助学金区别</strong><em>基于学生资助公开入口回答</em></button>
+          <button data-question="校园网络或宿舍网络故障怎么处理"><span>🔧</span><strong>校园网络或宿舍网络故障怎么处理</strong><em>从信息化服务指南检索线索</em></button>
+          <button data-question="一卡通服务在哪里查"><span>▣</span><strong>一卡通服务在哪里查</strong><em>标注官网可追溯入口</em></button>
+          <button data-question="选课退课有哪些注意事项"><span>⌂</span><strong>选课退课有哪些注意事项</strong><em>公开规则不足时明确提示待核实</em></button>
+          <button data-question="绩点计算：85 90 78"><span>☷</span><strong>算绩点：85 90 78</strong><em>A 模式调用 GPA 工具</em></button>
+        </div>
+      </section>
+
+      <section id="messages" class="messages genie-messages"></section>
+
+      <aside class="genie-insight-dock">
+        <div class="metric-grid">
+          <div class="confidence"><span>回答来源</span><strong id="answer-source">-</strong></div>
+          <div class="confidence"><span>模型/引擎</span><strong id="model-name">-</strong></div>
+          <div class="confidence"><span>置信度</span><strong id="confidence">-</strong></div>
+        </div>
+        <div id="risk-panel" class="risk-panel risk-normal">
+          <span>风险识别</span>
+          <strong>普通咨询</strong>
+          <p>系统会自动识别心理、安全、学籍、纪律等高风险问题。</p>
+        </div>
+        <div id="sources" class="sources empty">提问后展示命中资料。</div>
+        <div id="workflow" class="workflow-box">
+          <div class="flow-step active"><span>1</span><p>提出问题</p></div>
+          <div class="flow-step"><span>2</span><p>检索/工具/模型</p></div>
+          <div class="flow-step"><span>3</span><p>生成建议</p></div>
+        </div>
+        <div id="recommendations" class="recommendations">
+          <button data-question="最近有什么校园通知">校园通知</button>
+          <button data-question="教务处电话是多少">常用电话</button>
+          <button data-question="生成请假申请模板">申请模板</button>
+        </div>
+        <button id="save-task" class="ghost-button" type="button">把当前问题加入待办</button>
+      </aside>
+
+      <form id="chat-form" class="genie-input-bar">
+        <input id="question" autocomplete="off" placeholder="问问校园请假、奖学金、报修、一卡通、选课退课..." required>
+        <button type="submit">↑</button>
+      </form>
+    </main>
+  </section>
+</section>
+<script src="/static/js/chat.js?v=20260623-genie1"></script>
+{% endblock %}

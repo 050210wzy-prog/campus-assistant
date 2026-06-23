@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page knowledge-gallery{% endblock %}
+{% block content %}
+<section class="page-head page-art-hero">
+  <div>
+    <p class="eyebrow">Gallery 07 / Traceable Knowledge</p>
+    <h1>校园规则检索</h1>
+    <p>支持关键词和分类筛选，展示问答、来源与匹配分数。</p>
+  </div>
+  <div class="hero-plate">
+    <span>Rules</span>
+    <strong>40</strong>
+    <small>Searchable campus policy cards</small>
+  </div>
+</section>
+<section class="search-bar">
+  <input id="keyword" placeholder="搜索：请假、奖学金、宿舍报修...">
+  <select id="category">
+    <option value="">全部分类</option>
+    {% for item in categories %}
+    <option value="{{ item }}">{{ item }}</option>
+    {% endfor %}
+  </select>
+  <button id="search-btn">搜索</button>
+</section>
+<section id="knowledge-list" class="knowledge-list"></section>
+<script src="/static/js/knowledge.js"></script>
+{% endblock %}

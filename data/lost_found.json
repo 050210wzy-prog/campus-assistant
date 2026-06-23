@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "type": "found",
+    "title": "黑色耳机盒",
+    "location": "图书馆二楼自习区",
+    "date": "2026-06-21",
+    "contact": "图书馆服务台",
+    "description": "黑色无线耳机盒，外壳有轻微划痕。"
+  },
+  {
+    "id": 2,
+    "type": "lost",
+    "title": "蓝色校园卡套",
+    "location": "食堂一楼",
+    "date": "2026-06-20",
+    "contact": "学生本人：请在平台登记联系方式",
+    "description": "内含一卡通和门禁卡。"
+  }
+]

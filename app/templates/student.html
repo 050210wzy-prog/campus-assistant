@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page student-gallery{% endblock %}
+{% block content %}
+<section class="page-head page-art-hero">
+  <div>
+    <p class="eyebrow">Gallery 03 / Personal Campus OS</p>
+    <h1>我的校园工作台</h1>
+    <p>把学生画像、办事流程和待办清单放在一起，让 CampusMate 从“会回答”升级为“会协助办理”。</p>
+  </div>
+  <div class="hero-plate">
+    <span>Profile</span>
+    <strong>AI</strong>
+    <small>Personalized advice / workflows / tasks</small>
+  </div>
+</section>
+
+<section class="student-grid">
+  <form id="profile-form" class="panel exhibit-card profile-panel">
+    <span class="exhibit-no">Profile</span>
+    <h2>学生画像</h2>
+    <div class="profile-form-grid">
+      <input name="name" placeholder="姓名" value="{{ profile.name }}">
+      <input name="grade" placeholder="年级，例如：2024级" value="{{ profile.grade }}">
+      <input name="college" placeholder="学院" value="{{ profile.college }}">
+      <input name="major" placeholder="专业" value="{{ profile.major }}">
+      <input name="dorm" placeholder="宿舍区/楼栋" value="{{ profile.dorm }}">
+      <input name="gpa" placeholder="当前绩点" value="{{ profile.gpa }}">
+      <input name="failed_courses" type="number" min="0" placeholder="挂科门数" value="{{ profile.failed_courses }}">
+      <label class="check"><input name="difficulty_certified" type="checkbox" {% if profile.difficulty_certified %}checked{% endif %}> 已完成困难认定</label>
+    </div>
+    <input name="interests" placeholder="关注事项：奖学金、专升本、社团、实习..." value="{{ profile.interests }}">
+    <button type="submit">保存画像</button>
+    <p id="profile-message" class="soft-note">保存后，问答会在相关问题中加入个性化提醒。</p>
+  </form>
+
+  <aside class="panel exhibit-card flow-panel">
+    <span class="exhibit-no">Flow</span>
+    <h2>一键生成办事流程</h2>
+    <div class="flow-template-grid">
+      <button data-flow="leave" type="button">请假办理</button>
+      <button data-flow="repair" type="button">宿舍报修</button>
+      <button data-flow="course" type="button">选课退课</button>
+      <button data-flow="scholarship" type="button">奖助评定</button>
+      <button data-flow="card" type="button">一卡通补办</button>
+    </div>
+    <p class="soft-note">生成后会自动进入待办清单，可继续标记进度。</p>
+  </aside>
+</section>
+
+<section class="panel exhibit-card task-board">
+  <span class="exhibit-no">Tasks</span>
+  <h2>事务待办清单</h2>
+  <form id="task-form" class="task-form">
+    <input name="title" placeholder="新增待办，例如：联系辅导员确认请假材料" required>
+    <input name="category" placeholder="分类，例如：学生事务">
+    <input name="due" placeholder="截止时间，例如：本周五">
+    <button type="submit">添加</button>
+  </form>
+  <div id="task-list" class="task-list">
+    {% for item in tasks %}
+    <article class="task-card" data-task-id="{{ item.id }}">
+      <div>
+        <span>{{ item.category }}{% if item.due %} · {{ item.due }}{% endif %}</span>
+        <strong>{{ item.title }}</strong>
+        {% if item.steps %}
+        <ol>
+          {% for step in item.steps %}
+          <li>{{ step }}</li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+      </div>
+      <select data-status>
+        <option value="todo" {% if item.status == "todo" %}selected{% endif %}>待处理</option>
+        <option value="doing" {% if item.status == "doing" %}selected{% endif %}>进行中</option>
+        <option value="done" {% if item.status == "done" %}selected{% endif %}>已完成</option>
+      </select>
+      <button data-delete type="button" class="ghost-button">删除</button>
+    </article>
+    {% else %}
+    <p class="empty">暂无待办，可以从上方流程模板生成。</p>
+    {% endfor %}
+  </div>
+</section>
+<script src="/static/js/student.js?v=20260623-student1"></script>
+{% endblock %}

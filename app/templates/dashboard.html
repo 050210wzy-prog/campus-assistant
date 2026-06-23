@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page dashboard-gallery{% endblock %}
+{% block content %}
+<section class="page-head page-art-hero dashboard-hero">
+  <div>
+    <p class="eyebrow">Gallery 05 / Realtime Operation Dashboard</p>
+    <h1>答辩展示大屏</h1>
+    <p>用运营指标展示系统已经形成“问答、知识、反馈、未命中治理、待办协同”的完整闭环。</p>
+  </div>
+  <div class="hero-plate">
+    <span>Hit Rate</span>
+    <strong>{{ metrics.hit_rate }}%</strong>
+    <small>Knowledge governance loop</small>
+  </div>
+</section>
+
+<section class="dashboard-metrics">
+  <article class="metric-tile"><span>问答总量</span><strong>{{ metrics.chat_total }}</strong></article>
+  <article class="metric-tile"><span>知识条目</span><strong>{{ metrics.knowledge_total }}</strong></article>
+  <article class="metric-tile"><span>知识命中率</span><strong>{{ metrics.hit_rate }}%</strong></article>
+  <article class="metric-tile"><span>用户满意度</span><strong>{{ metrics.satisfaction }}%</strong></article>
+  <article class="metric-tile"><span>未命中问题</span><strong>{{ metrics.missed_total }}</strong></article>
+  <article class="metric-tile"><span>待办完成</span><strong>{{ metrics.task_done }}/{{ metrics.task_total }}</strong></article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="panel exhibit-card">
+    <span class="exhibit-no">Hot</span>
+    <h2>热门问题</h2>
+    <div class="rank-list">
+      {% for item in metrics.top_questions %}
+      <p><strong>{{ loop.index }}</strong><span>{{ item[0] }}</span><em>{{ item[1] }} 次</em></p>
+      {% else %}
+      <p class="empty">暂无问答日志。</p>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="panel exhibit-card">
+    <span class="exhibit-no">Knowledge</span>
+    <h2>知识分类分布</h2>
+    <div class="bar-list">
+      {% for item in metrics.category_distribution %}
+      <div><span>{{ item[0] }}</span><strong style="width: {{ item[1] * 100 / metrics.knowledge_total if metrics.knowledge_total else 0 }}%"></strong><em>{{ item[1] }}</em></div>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="panel exhibit-card">
+    <span class="exhibit-no">Missed</span>
+    <h2>未命中治理池</h2>
+    <div class="log-list">
+      {% for item in metrics.recent_missed %}
+      <article><strong>{{ item.question }}</strong><span>{{ item.time }}</span></article>
+      {% else %}
+      <p class="empty">暂无未命中问题。</p>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+<script src="/static/js/dashboard.js?v=20260623-dashboard1"></script>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page evaluation-gallery{% endblock %}
+{% block content %}
+<section class="page-head page-art-hero">
+  <div>
+    <p class="eyebrow">Gallery 08 / Quality Jury</p>
+    <h1>问答质量评估</h1>
+    <p>自动运行实训测试问题，检查关键词命中和通过率。</p>
+  </div>
+  <div class="hero-plate">
+    <span>Score</span>
+    <strong>8/8</strong>
+    <small>Retrieval / Source / Keyword hit</small>
+  </div>
+  <button id="run-eval" class="primary">运行评估</button>
+</section>
+<section id="eval-result" class="result-panel">点击运行后生成评估报告。</section>
+<script src="/static/js/evaluation.js"></script>
+{% endblock %}

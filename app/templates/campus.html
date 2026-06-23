@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block body_class %}museum-page gallery-page campus-gallery{% endblock %}
+{% block content %}
+<section class="page-head service-hero compact-hero page-art-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Gallery 02 / Campus Service Center</p>
+    <h1>校园服务中心</h1>
+    <p>集成通知公告、失物招领、常用电话、申请模板和生活服务查询，让校园事务不止能问，还能办。</p>
+  </div>
+  <div class="hero-plate">
+    <span>Life Desk</span>
+    <strong>4</strong>
+    <small>Notices / Contacts / Lost & Found / Templates</small>
+  </div>
+</section>
+
+<section class="campus-grid exhibit-grid">
+  <div class="panel campus-panel exhibit-card">
+    <span class="exhibit-no">01</span>
+    <h2>通知公告</h2>
+    <div class="notice-list">
+      {% for item in notices %}
+      <article>
+        <span>{{ item.category }} · {{ item.date }}</span>
+        <strong>{{ item.title }}</strong>
+        <p>{{ item.content }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel campus-panel exhibit-card">
+    <span class="exhibit-no">02</span>
+    <h2>常用电话</h2>
+    <input id="contact-keyword" placeholder="搜索：教务、报修、心理...">
+    <div id="contact-list" class="contact-list">
+      {% for item in contacts %}
+      <article>
+        <strong>{{ item.name }}</strong>
+        <p>{{ item.scene }}</p>
+        <span>{{ item.phone }} · {{ item.location }}</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="campus-grid exhibit-grid">
+  <div class="panel campus-panel exhibit-card">
+    <span class="exhibit-no">03</span>
+    <h2>失物招领</h2>
+    <div class="lost-found-form">
+      <input id="lf-title" placeholder="物品名称">
+      <input id="lf-location" placeholder="地点">
+      <input id="lf-contact" placeholder="联系方式">
+      <select id="lf-type">
+        <option value="lost">我丢失了</option>
+        <option value="found">我捡到了</option>
+      </select>
+      <button id="lf-submit">发布</button>
+    </div>
+    <div id="lost-found-list" class="notice-list">
+      {% for item in lost_found %}
+      <article>
+        <span>{{ "招领" if item.type == "found" else "寻物" }} · {{ item.date }}</span>
+        <strong>{{ item.title }}</strong>
+        <p>{{ item.location }} · {{ item.description }}</p>
+        <span>{{ item.contact }}</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="panel campus-panel exhibit-card">
+    <span class="exhibit-no">04</span>
+    <h2>办事模板生成</h2>
+    <div class="template-form">
+      <select id="tpl-kind">
+        <option value="leave">请假申请</option>
+        <option value="repair">宿舍报修</option>
+        <option value="general">通用申请</option>
+      </select>
+      <input id="tpl-name" placeholder="姓名">
+      <input id="tpl-student-id" placeholder="学号">
+      <input id="tpl-reason" placeholder="事由/故障描述">
+      <input id="tpl-days" placeholder="天数或补充信息">
+      <button id="tpl-submit">生成模板</button>
+    </div>
+    <pre id="template-output" class="template-output">生成后将在这里显示。</pre>
+  </div>
+</section>
+<script src="/static/js/campus.js?v=20260622-service1"></script>
+{% endblock %}
